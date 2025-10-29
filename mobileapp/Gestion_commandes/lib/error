@@ -1,0 +1,66 @@
+// passerCommandes.dart
+
+import 'package:flutter/material.dart';
+import 'package:votre_application/panier_tab.dart';
+
+class PasserCommandesPage extends StatefulWidget {
+  @override
+  _PasserCommandesPageState createState() => _PasserCommandesPageState();
+}
+
+class _PasserCommandesPageState extends State<PasserCommandesPage> {
+  TextEditingController nomController = TextEditingController();
+  TextEditingController quantiteController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Passer Commandes'),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            TextField(
+              controller: nomController,
+              decoration: InputDecoration(
+                labelText: 'Nom du produit',
+              ),
+              onChanged: (_) => _tryNavigateToPanier(context),
+            ),
+            TextField(
+              controller: quantiteController,
+              decoration: InputDecoration(
+                labelText: 'Quantité',
+              ),
+              keyboardType: TextInputType.number,
+              onChanged: (_) => _tryNavigateToPanier(context),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _tryNavigateToPanier(BuildContext context) {
+    final nom = nomController.text.trim();
+    final quantite = int.tryParse(quantiteController.text.trim()) ?? 0;
+
+    if (nom.isNotEmpty && quantite > 0) {
+      // Données à envoyer
+      var donnees = {
+        'nom': nom,
+        'quantite': quantite,
+      };
+
+      // Navigation vers la page PanierTab en envoyant les données
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => PanierTab(donnees: donnees),
+        ),
+      );
+    }
+  }
+}
